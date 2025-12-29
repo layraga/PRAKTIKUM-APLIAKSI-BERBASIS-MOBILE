@@ -1,0 +1,96 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
+# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
+# invoked from the command line by running `flutter analyze`.
+
+# The following line activates a set of recommended lints for Flutter apps,
+# packages, and plugins designed to encourage good coding practices.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  # Exclude generated files from analysis
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gen.dart"
+    - "build/**"
+  
+  # Enable stronger analysis
+  strong-mode:
+    implicit-casts: false
+    implicit-dynamic: false
+  
+  # Customize error levels
+  errors:
+    dead_code: warning
+    invalid_assignment: error
+    missing_required_param: error
+    missing_return: error
+    unused_element: warning
+    unused_import: warning
+    unused_local_variable: warning
+
+linter:
+  # The lint rules applied to this project can be customized in the
+  # section below to disable rules from the `package:flutter_lints/flutter.yaml`
+  # included above or to enable additional rules. A list of all available lints
+  # and their documentation is published at https://dart.dev/lints.
+  #
+  # Instead of disabling a lint rule for the entire project in the
+  # section below, it can also be suppressed for a single line of code
+  # or a specific dart file by using the `// ignore: name_of_lint` and
+  # `// ignore_for_file: name_of_lint` syntax on the line or in the file
+  # producing the lint.
+  rules:
+    # ============ DEVELOPMENT FRIENDLY RULES ============
+    # Allow print statements for debugging during development
+    avoid_print: false
+    
+    # ============ CODE QUALITY RULES ============
+    # Prefer const constructors
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    
+    # Prefer final variables
+    prefer_final_fields: true
+    prefer_final_locals: true
+    
+    # Type annotations
+    always_declare_return_types: true
+    prefer_typing_uninitialized_variables: true
+    type_annotate_public_apis: true
+    
+    # ============ NULL SAFETY RULES ============
+    avoid_null_checks_in_equality_operators: true
+    prefer_null_aware_operators: true
+    unnecessary_null_checks: true
+    unnecessary_nullable_for_final_variable_declarations: true
+    
+    # ============ STYLE RULES ============
+    # Use single quotes for strings
+    prefer_single_quotes: true
+    
+    # Naming conventions
+    camel_case_types: true
+    constant_identifier_names: true
+    non_constant_identifier_names: false
+    
+    # Flutter specific
+    use_key_in_widget_constructors: true
+    avoid_redundant_argument_values: true
+    avoid_returning_null_for_void: true
+    prefer_is_empty: true
+    prefer_is_not_empty: true
+    
+    # ============ DISABLED RULES ============
+    # File naming convention (too strict)
+    file_names: false
+    
+    # Parameter assignments (can be annoying)
+    parameter_assignments: false
+
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options
